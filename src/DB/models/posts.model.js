@@ -20,19 +20,21 @@ postModel.init(
       type: DataTypes.STRING,
       allowNull: false,
     },
-    userId: {
-      type: DataTypes.INTEGER,
-      allowNull: false,
-      references: {
-        model: userModel,
-        key: "id",
-      },
-    },
   },
   {
     sequelize,
     modelName: "Post",
   },
 );
+
+postModel.belongsTo(userModel, {
+  onDelete: "CASCADE",
+  onUpdate: "CASCADE",
+});
+
+userModel.hasOne(postModel, {
+  onDelete: "CASCADE",
+  onUpdate: "CASCADE",
+});
 
 export default postModel;
